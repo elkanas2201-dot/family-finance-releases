@@ -1,0 +1,24 @@
+# קובץ ההתקנה מגיע לענף זמני בשם incoming, מחולק לחלקים כי GitHub מגביל קובץ ב-git ל-100MB.
+# ה-workflow מחבר את החלקים, בודק אותם מול latest.yml, מפרסם גרסה ומוחק את הענף.
+name: publish
+on:
+  push:
+    branches: [incoming]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -euo pipefail
+          tag="$(cat files/tag)"; exe="$(sed -n 's/^path: *//p' files/latest.yml)"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$exe" =~ ^[A-Za-z0-9._-]+\.exe$ ]]
+          cat files/setup.part-* > "files/$exe"
+          want="$(sed -n 's/^sha512: *//p' files/latest.yml)"
+          test "$(openssl dgst -sha512 -binary "files/$exe" | base64 -w0)" = "$want"
+          gh release create "$tag" "files/$exe" "files/$exe.blockmap" files/latest.yml -R "$GITHUB_REPOSITORY" --target main --title "$tag" --notes-file files/notes.md
+          git push origin --delete incoming
