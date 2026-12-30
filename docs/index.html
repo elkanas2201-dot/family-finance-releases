@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הורדת כלכלת המשפחה</title>
+<meta name="description" content="אפליקציה ל-Windows ולמאק לניהול הכספים של הבית">
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Rubik;src:url(fonts/rubik-hebrew-wght-normal.woff2) format("woff2");font-weight:300 900;unicode-range:U+0590-05FF,U+20AA}
+@font-face{font-family:Rubik;src:url(fonts/rubik-latin-wght-normal.woff2) format("woff2");font-weight:300 900;unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-201E}
+:root{--ink:#1C3144;--muted:#526879;--line:#D5E4EC;--accent:#087A8A;--accent-dark:#066170;--sun-soft:#FFF0C7}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
+body{background:#EFF7FB;color:var(--ink);font:17px/1.6 Rubik,"Segoe UI",Arial,sans-serif;padding:56px 20px}
+main{max-width:640px;margin:auto}
+header{display:flex;align-items:center;gap:18px;margin-bottom:28px}header img{width:76px;height:76px}
+h1{font-size:34px;line-height:1.2;font-weight:600}header p{color:var(--muted)}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 28px}
+.tabs{display:flex;gap:8px;margin-bottom:22px}
+.tabs button{flex:1;font:inherit;font-weight:500;color:inherit;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer}
+.tabs [aria-selected=true]{background:var(--sun-soft);border-color:#FFCF56;font-weight:600}
+.get{display:block;text-align:center;background:var(--accent);color:#fff;text-decoration:none;font-size:20px;font-weight:600;border-radius:14px;padding:15px}.get:hover{background:var(--accent-dark)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.need{color:var(--muted);font-size:15px;text-align:center;margin:8px 0 22px}
+h2{font-size:19px;font-weight:600;margin-bottom:8px}ol{padding-inline-start:24px}li+li{margin-top:7px}li::marker{color:var(--accent-dark);font-weight:600}
+.why{color:var(--muted);font-size:15px;margin-top:18px}
+.phone{background:var(--sun-soft);border-radius:14px;padding:14px 18px;margin-bottom:18px}
+footer{color:var(--muted);font-size:15px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<header><img src="icon.png" alt=""><div><h1>כלכלת המשפחה</h1><p>כל הכספים של הבית באפליקציה אחת במחשב</p></div></header>
+<p class="phone" id="phone" hidden>האפליקציה מיועדת למחשב. כדאי לפתוח את הדף הזה במחשב שבו רוצים להתקין.</p>
+<div class="box">
+<div class="tabs" role="tablist" aria-label="סוג המחשב">
+<button role="tab" id="t-win" aria-controls="win" aria-selected="true">Windows</button>
+<button role="tab" id="t-mac" aria-controls="mac" aria-selected="false">מאק</button>
+</div>
+<section id="win" role="tabpanel" aria-labelledby="t-win">
+<a class="get" href="https://github.com/elkanas2201-dot/family-finance-releases/releases/latest/download/family-finance-setup.exe">הורדה ל-Windows</a>
+<p class="need">Windows 10 ומעלה</p>
+<h2>איך מתקינים</h2>
+<ol><li>פותחים את הקובץ שירד.</li><li>אם מופיע חלון כחול של Windows, לוחצים על "מידע נוסף" ואז על "הפעל בכל זאת".</li><li>ההתקנה רצה לבד, והאפליקציה נפתחת.</li></ol>
+</section>
+<section id="mac" role="tabpanel" aria-labelledby="t-mac" hidden>
+<a class="get" href="https://github.com/elkanas2201-dot/family-finance-releases/releases/latest/download/family-finance-mac.dmg">הורדה למאק</a>
+<p class="need">לכל מאק, עם מעבד Apple או Intel. macOS 13 ומעלה</p>
+<h2>איך מתקינים</h2>
+<ol><li>פותחים את הקובץ שירד וגוררים את Family Finance לתיקייה Applications.</li><li>פותחים את האפליקציה. מופיעה הודעה שלא ניתן לאמת אותה, וסוגרים אותה.</li><li>פותחים את "הגדרות המערכת", נכנסים ל"פרטיות ואבטחה", גוללים למטה ולוחצים על "פתח בכל זאת".</li><li>מאשרים שוב בחלון שנפתח. מכאן והלאה האפליקציה נפתחת כרגיל.</li></ol>
+</section>
+<p class="why">האזהרה מופיעה כי האפליקציה עוד לא חתומה אצל Microsoft ואצל Apple. מאשרים אותה פעם אחת, ורק אם קיבלתם את הקישור לדף הזה ממי שאתם מכירים.</p>
+</div>
+<footer>הנתונים שמזינים נשמרים רק במחשב שלכם.</footer>
+</main>
+<script>
+const tabs = ['win', 'mac'], el = id => document.getElementById(id);
+function show(os) { for (const t of tabs) { el(t).hidden = t !== os; el('t-' + t).setAttribute('aria-selected', t === os); } }
+for (const t of tabs) el('t-' + t).addEventListener('click', () => show(t));
+const ua = navigator.userAgent, platform = navigator.userAgentData?.platform || navigator.platform || '';
+// אייפד מזדהה כמאק, ולכן בודקים גם מסך מגע
+const phone = /Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(platform) && navigator.maxTouchPoints > 1);
+el('phone').hidden = !phone;
+show(!phone && /mac/i.test(platform + ua) ? 'mac' : 'win');
+</script>
+</body>
+</html>

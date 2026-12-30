@@ -15,12 +15,17 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           set -euo pipefail
-          tag="$(cat files/tag)"; exe="$(sed -n 's/^path: *//p' files/latest.yml)"
-          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ && "$exe" =~ ^[A-Za-z0-9._-]+\.exe$ ]]
-          cat files/setup.part-* > "files/$exe"
-          want="$(sed -n 's/^sha512: *//p' files/latest.yml)"
-          test "$(openssl dgst -sha512 -binary "files/$exe" | base64 -w0)" = "$want"
-          # עותק בשם קבוע, כדי שקישור ההורדה לא ישתנה בין גרסאות
-          cp "files/$exe" files/family-finance-setup.exe
-          gh release create "$tag" "files/$exe" "files/$exe.blockmap" files/latest.yml files/family-finance-setup.exe -R "$GITHUB_REPOSITORY" --target main --title "$tag" --notes-file files/notes.md
+          tag="$(cat files/tag)"; [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          assets=(files/latest.yml files/latest-mac.yml files/*.blockmap)
+          # לכל מערכת: חיבור החלקים, בדיקה, ועותק בשם קבוע כדי שקישור ההורדה לא ישתנה בין גרסאות
+          add() {
+            local name want; name="$(sed -n 's/^path: *//p' "$1")"; want="$(sed -n 's/^sha512: *//p' "$1")"
+            [[ "$name" =~ ^[A-Za-z0-9._-]+\.(exe|dmg)$ ]]
+            cat "files/$name".part-* > "files/$name"
+            test "$(openssl dgst -sha512 -binary "files/$name" | base64 -w0)" = "$want"
+            cp "files/$name" "files/$2"; assets+=("files/$name" "files/$2")
+          }
+          add files/latest.yml family-finance-setup.exe
+          add files/latest-mac.yml family-finance-mac.dmg
+          gh release create "$tag" "${assets[@]}" -R "$GITHUB_REPOSITORY" --target main --title "$tag" --notes-file files/notes.md
           git push origin --delete incoming
