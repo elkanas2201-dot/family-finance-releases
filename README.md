@@ -1,5 +1,7 @@
-# כלכלת המשפחה: קובצי התקנה
+# כלכלת המשפחה
 
-קובצי ההתקנה של האפליקציה ל-Windows. האפליקציה המותקנת בודקת כאן אם יש גרסה חדשה.
+אפליקציה ל-Windows לניהול הכספים של הבית. הנתונים נשמרים רק במחשב שבו היא מותקנת.
 
-[הורדת הגרסה האחרונה](https://github.com/elkanas2201-dot/family-finance-releases/releases/latest)
+**[הורדת האפליקציה](https://github.com/elkanas2201-dot/family-finance-releases/releases/latest/download/family-finance-setup.exe)**
+
+אחרי ההורדה פותחים את הקובץ, וההתקנה רצה לבד. עדכונים מגיעים מתוך האפליקציה.

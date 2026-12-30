@@ -20,5 +20,7 @@ jobs:
           cat files/setup.part-* > "files/$exe"
           want="$(sed -n 's/^sha512: *//p' files/latest.yml)"
           test "$(openssl dgst -sha512 -binary "files/$exe" | base64 -w0)" = "$want"
-          gh release create "$tag" "files/$exe" "files/$exe.blockmap" files/latest.yml -R "$GITHUB_REPOSITORY" --target main --title "$tag" --notes-file files/notes.md
+          # עותק בשם קבוע, כדי שקישור ההורדה לא ישתנה בין גרסאות
+          cp "files/$exe" files/family-finance-setup.exe
+          gh release create "$tag" "files/$exe" "files/$exe.blockmap" files/latest.yml files/family-finance-setup.exe -R "$GITHUB_REPOSITORY" --target main --title "$tag" --notes-file files/notes.md
           git push origin --delete incoming
